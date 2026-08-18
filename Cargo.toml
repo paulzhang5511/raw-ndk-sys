@@ -1,0 +1,17 @@
+[package]
+name = "raw-ndk-sys"
+# 版本号强绑定 NDK 官方发布版本号
+version = "27.3.13750724"
+edition = "2024"
+description = "Raw FFI bindings for Android NDK version 27.3.13750724 generated via bindgen."
+license = "MIT OR Apache-2.0"
+readme = "README.md"
+keywords = ["android", "ndk", "ffi", "sys", "bindings"]
+categories = ["external-ffi-bindings", "development-tools::ffi"]
+
+[build-dependencies]
+# 锁定 bindgen 0.72.1，确保对 Rust 2024 Edition 与 LLVM 18 头文件的解析兼容性
+bindgen = "=0.72.1"
+
+[dependencies]
+# 裸绑定包不依赖任何运行库

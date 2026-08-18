@@ -1,0 +1,8 @@
+/target
+
+# 库 crate 惯例：不提交 Cargo.lock
+Cargo.lock
+
+# 本地 agent 工具目录
+.agents/
+
