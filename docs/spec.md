@@ -168,6 +168,9 @@ API Level 统一为 **29**（由 PRD 的 27 上调）。`build.rs` 读取 Cargo 
 
 `cpu-features` 不在绑定范围内，无需处理。
 
+### D7: docs.rs 构建适配（评审批准）
+docs.rs 构建环境不提供 NDK、也不会设置 `ANDROID_NDK_HOME`，导致其自动构建失败。`build.rs` 在检测到 `DOCS_RS` 环境变量（docs.rs 构建时注入）时：跳过环境探测与 bindgen 生成，仅向 `$OUT_DIR/bindings.rs` 写入占位注释后提前返回；本地真实构建路径不受影响。
+
 ---
 
 ## Testing Strategy（测试策略）

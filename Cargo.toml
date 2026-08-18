@@ -1,7 +1,7 @@
 [package]
 name = "raw-ndk-sys"
-# 版本号强绑定 NDK 官方发布版本号
-version = "27.3.13750724"
+# 版本号强绑定 NDK 官方发布版本号（+1 为 crate 自身修订的 semver 构建元数据）
+version = "27.3.13750724+1"
 edition = "2024"
 description = "Raw FFI bindings for Android NDK version 27.3.13750724 generated via bindgen."
 license = "MIT OR Apache-2.0"

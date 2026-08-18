@@ -1,4 +1,5 @@
 use std::env;
+use std::fs;
 use std::path::{Path, PathBuf};
 
 fn main() {
@@ -6,6 +7,25 @@ fn main() {
     // Step 1: 读取并验证 ANDROID_NDK_HOME 环境变量
     // ------------------------------------------------------------------------
     println!("cargo:warning=[raw-ndk-sys] Starting Android NDK binding generation...");
+
+    // ------------------------------------------------------------------------
+    // Step 0: docs.rs 构建适配（规格 D7）
+    // ------------------------------------------------------------------------
+    // docs.rs 构建时注入 DOCS_RS=1，且其环境不提供 NDK。
+    // 此时跳过环境探测与 bindgen 生成，仅写入占位 bindings.rs，
+    // 使 docs.rs 仍能完成文档构建（绑定内容仅由本地真实构建生成）。
+    if env::var("DOCS_RS").is_ok() {
+        println!("[raw-ndk-sys] LOG: DOCS_RS detected; skipping NDK probing and binding generation (documentation-only build).");
+        let out_dir = env::var("OUT_DIR").expect("Cargo OUT_DIR environment variable is not defined.");
+        let out_path = PathBuf::from(&out_dir).join("bindings.rs");
+        fs::write(
+            &out_path,
+            "// Empty bindings: generated on docs.rs, where the Android NDK is unavailable.\n",
+        )
+        .expect("Failed to write placeholder bindings.rs for docs.rs build.");
+        return;
+    }
+
 
     let ndk_home = env::var("ANDROID_NDK_HOME").unwrap_or_else(|_| {
         println!("cargo:warning=[raw-ndk-sys] ERROR: Environment variable 'ANDROID_NDK_HOME' is not set.");
