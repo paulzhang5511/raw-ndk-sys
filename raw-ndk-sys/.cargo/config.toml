@@ -1,0 +1,12 @@
+# 交叉构建链接器配置：为三个 Android target 指定 NDK 自带 clang wrapper。
+# ${ANDROID_NDK_HOME} 为 Cargo 内置支持的占位符，运行时以同名环境变量替换，
+# 避免在仓库中硬编码本地绝对路径。
+# 注：i686-linux-android 暂不支持（评审决议，后续如需再补充）。
+[target.aarch64-linux-android]
+linker = "${ANDROID_NDK_HOME}/toolchains/llvm/prebuilt/windows-x86_64/bin/aarch64-linux-android29-clang.cmd"
+
+[target.armv7-linux-androideabi]
+linker = "${ANDROID_NDK_HOME}/toolchains/llvm/prebuilt/windows-x86_64/bin/armv7a-linux-androideabi29-clang.cmd"
+
+[target.x86_64-linux-android]
+linker = "${ANDROID_NDK_HOME}/toolchains/llvm/prebuilt/windows-x86_64/bin/x86_64-linux-android29-clang.cmd"

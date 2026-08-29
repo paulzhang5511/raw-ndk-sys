@@ -1,0 +1,31 @@
+[package]
+name = "raw-ndk-sys"
+# 版本号强绑定 NDK 官方发布版本号（-N 为 crate 自身修订的预发布后缀）
+version = "27.3.13750724-2"
+edition = "2024"
+description = "Raw FFI bindings for Android NDK version 27.3.13750724 generated via bindgen."
+license = "MIT OR Apache-2.0"
+readme = "README.md"
+keywords = ["android", "ndk", "ffi", "sys", "bindings"]
+categories = ["external-ffi-bindings", "development-tools::ffi"]
+repository = "https://github.com/nicekid1/RawSdkSys"
+homepage = "https://github.com/nicekid1/RawSdkSys"
+documentation = "https://docs.rs/raw-ndk-sys"
+
+[features]
+# When enabled, build.rs regenerates bindings from NDK headers (requires ANDROID_NDK_HOME).
+# By default, the crate uses pre-generated bindings shipped in src/bindings.rs.
+regenerate = []
+
+[build-dependencies]
+# Locked to bindgen 0.72.1 for Rust 2024 Edition + LLVM 18 compatibility.
+# Only needed when the `regenerate` feature is active.
+bindgen = { version = "=0.72.1", optional = true }
+
+[dependencies]
+# No runtime dependencies — pure FFI bindings.
+
+[package.metadata.docs.rs]
+# docs.rs builds without NDK — use pre-generated bindings.
+no-default-features = true
+features = []

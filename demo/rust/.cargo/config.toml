@@ -1,0 +1,12 @@
+[env]
+LIBCLANG_PATH = "D:\\software\\LLVM\\bin"
+ANDROID_NDK_HOME = "D:/software/Android/sdk/ndk/27.3.13750724"
+NDK_HOME = "D:/software/Android/sdk/ndk/27.3.13750724"
+
+[build]
+# 默认交叉编译目标 = arm64 Android，避免 Rust Rover 用 MSVC link.exe 链接 NDK 符号失败
+target = "aarch64-linux-android"
+
+[target.aarch64-linux-android]
+# NDK 自带的 clang wrapper，cargo build 时做实际链接
+linker = "D:/software/Android/sdk/ndk/27.3.13750724/toolchains/llvm/prebuilt/windows-x86_64/bin/aarch64-linux-android29-clang.cmd"

@@ -1,0 +1,10 @@
+pub mod sc01_log;
+pub mod sc02_bitmap;
+pub mod sc03_asset;
+pub mod sc04_sensor;
+pub mod sc05_looper;
+pub mod sc06_choreographer;
+pub mod sc07_trace;
+pub mod sc08_hwbuffer;
+pub mod sc09_imagedecoder;
+pub mod sc10_permission;
